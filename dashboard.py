@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import yfinance as yf
 
 stock_list=["SILVERBEES.NS","BAJAJHFL.NS","SUZLON.NS"]
-result = yf.download(stock_list, start="1979-09-10", auto_adjust= True)
+result = yf.download(stock_list, start="2023-01-01", auto_adjust= True)
 price= result["Close"]
 price = price.dropna(how="all")
 # print(price.head())
@@ -44,16 +44,19 @@ fig, axes = plt.subplots(2, 3, figsize=(18, 10))
 for stock in growth.columns:
     axes[0, 0].plot(growth.index, growth[stock], label=stock)
 axes[0, 0].set_title("Growth of 1 rupee invested")
+axes[0, 0].tick_params(axis="x", labelsize=6)
 axes[0, 0].legend()
 
 for stock in rolling_vol.columns:
     axes[0, 1].plot(rolling_vol.index, rolling_vol[stock], label=stock)
 axes[0, 1].set_title("30-day rolling volatility")
+axes[0, 1].tick_params(axis="x", labelsize=6)
 axes[0, 1].legend()
 
 for stock in drawdown.columns:
     axes[0, 2].plot(drawdown.index, drawdown[stock], label=stock)
 axes[0, 2].set_title("Drawdown from previous peak")
+axes[0, 2].tick_params(axis="x", labelsize=6)
 axes[0, 2].legend()
 
 
@@ -75,9 +78,9 @@ axes[1, 1].set_ylabel("Return")
 axes[1, 1].set_title("Risk vs return")
 
 
-axes[1, 2].axis("off")
-axes[1, 2].text(0, 0.5, summary.round(2).to_string(), fontfamily="monospace")
-axes[1, 2].set_title("Summary")
+# axes[1, 2].axis("off")
+# axes[1, 2].text(0, 0.5, summary.round(2).to_string(), fontfamily="monospace")
+# axes[1, 2].set_title("Summary")
 
 plt.tight_layout()
 plt.show()
