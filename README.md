@@ -4,7 +4,7 @@ This is a small project I made while learning Python and pandas. It downloads re
  
 I used docs, tutorials and an AI assistant to understand the concepts and fix errors while building it. The choice of stocks, the charts and the assumptions are mine.
  
-![dashboard](dashboard.png)
+
  
 ## The stocks I picked
  
