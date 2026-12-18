@@ -22,6 +22,7 @@ growth= price/price.bfill().iloc[0]
 volatility = returns.std() * np.sqrt(252)
 rolling_vol = returns.rolling(30).std() * np.sqrt(252)
 corr = returns.corr()
+print(corr)
 drawdown = price / price.cummax() - 1
 max_drawdown = drawdown.min()
 
