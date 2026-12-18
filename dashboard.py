@@ -17,7 +17,7 @@ returns = price.pct_change(fill_method=None)
 #print(returns)
 
 growth= price/price.bfill().iloc[0]
-print(growth)
+# print(growth)
 
 volatility = returns.std() * np.sqrt(252)
 rolling_vol = returns.rolling(30).std() * np.sqrt(252)
@@ -39,7 +39,7 @@ summary = pd.DataFrame({
 
 print(summary.round(2))
 
-fig, axes = plt.subplots(2, 3, figsize=(18, 10))
+fig, axes = plt.subplots(2, 3, figsize=(16, 9))
 
 for stock in growth.columns:
     axes[0, 0].plot(growth.index, growth[stock], label=stock)
@@ -54,7 +54,7 @@ axes[0, 1].tick_params(axis="x", labelsize=6)
 axes[0, 1].legend()
 
 for stock in drawdown.columns:
-    axes[0, 2].plot(drawdown.index, drawdown[stock], label=stock)
+    axes[0, 2].plot(drawdown.index, drawdown[stock], label=stock, linewidth= 1, alpha =.8)
 axes[0, 2].set_title("Drawdown from previous peak")
 axes[0, 2].tick_params(axis="x", labelsize=6)
 axes[0, 2].legend()
@@ -78,7 +78,7 @@ axes[1, 1].set_ylabel("Return")
 axes[1, 1].set_title("Risk vs return")
 
 
-# axes[1, 2].axis("off")
+axes[1, 2].axis("off")
 # axes[1, 2].text(0, 0.5, summary.round(2).to_string(), fontfamily="monospace")
 # axes[1, 2].set_title("Summary")
 
